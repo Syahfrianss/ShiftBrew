@@ -136,4 +136,15 @@
   html {
     @apply font-sans;
   }
+  button,
+  [href],
+  select,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
 }
