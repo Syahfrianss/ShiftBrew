@@ -21,6 +21,11 @@ import {
   toMonthKey,
 } from "@/lib/time";
 import { Badge } from "@/components/ui/badge";
+import { Counter } from "@/components/motion/counter";
+import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/stagger";
 
 export const instant = false;
 
@@ -55,8 +60,8 @@ export default async function HistoryPage({
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+      <div className="space-y-2">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Riwayat Absensi
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -85,15 +90,18 @@ export default async function HistoryPage({
         </Link>
       </nav>
 
-      <section className="rounded-lg border border-border bg-card p-4">
+      <section className="rounded-xl border border-border bg-card p-4">
         <div className="flex items-center gap-2">
           <Clock aria-hidden="true" className="size-4 text-muted-foreground" />
           <h2 className="text-sm font-medium text-foreground">
             Total jam kerja bulan ini
           </h2>
         </div>
-        <p className="mt-1 text-2xl font-semibold text-espresso">
-          {formatDurationLabel(totalMinutes)}
+        <p className="mt-1 font-heading text-2xl font-bold text-espresso sm:text-3xl">
+          <Counter
+            value={totalMinutes}
+            format={(n) => formatDurationLabel(Math.round(n))}
+          />
         </p>
       </section>
 
@@ -109,13 +117,13 @@ export default async function HistoryPage({
             </p>
           </div>
         ) : (
-          <ul className="space-y-2">
+          <StaggerContainer className="space-y-2">
             {rows.map((row) => (
-              <li key={row.shift_id}>
+              <StaggerItem key={row.shift_id}>
                 <HistoryRow row={row} timezone={timezone} />
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerContainer>
         )}
       </section>
     </div>
@@ -223,7 +231,7 @@ function HistoryRow({
         ) : row.status === "done" || row.status === "working" ? (
           <Badge variant="success">{row.statusLabel}</Badge>
         ) : row.status === "absent" || row.status === "forgot_clockout" ? (
-          <Badge variant="destructive">{row.statusLabel}</Badge>
+          <Badge variant="warning">{row.statusLabel}</Badge>
         ) : (
           <Badge variant="neutral">{row.statusLabel}</Badge>
         )}
@@ -238,7 +246,7 @@ function HistoryRow({
                 {formatTimeInTz(row.clockInAt, timezone)}
               </dd>
               {row.isLate && (
-                <Badge variant="destructive" className="ml-1">
+                <Badge variant="late" className="ml-1">
                   Telat {row.lateMinutes} mnt
                 </Badge>
               )}

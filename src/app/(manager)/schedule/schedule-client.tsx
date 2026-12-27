@@ -7,6 +7,10 @@ import { CalendarDays, ChevronLeft, ChevronRight, Pencil, Plus, X } from "lucide
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/stagger";
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -111,34 +115,34 @@ export function ScheduleClient({
   if (outlets.length === 0) {
     return (
       <div className="space-y-6">
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Jadwal Shift
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Susun jadwal shift mingguan per outlet.
-          </p>
-        </div>
-        <div className="rounded-lg border border-dashed border-border bg-card p-10 text-center">
-          <CalendarDays
-            aria-hidden="true"
-            className="mx-auto mb-3 size-7 text-muted-foreground"
-          />
-          <p className="text-sm font-medium text-foreground">
-            Belum ada outlet
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Buat outlet dahulu di halaman Outlet sebelum menyusun jadwal shift.
-          </p>
-        </div>
+      <div className="space-y-2">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Jadwal Shift
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Susun jadwal shift mingguan per outlet.
+        </p>
+      </div>
+      <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center">
+        <CalendarDays
+          aria-hidden="true"
+          className="mx-auto mb-3 size-7 text-muted-foreground"
+        />
+        <p className="text-sm font-medium text-foreground">
+          Belum ada outlet
+        </p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Buat outlet dahulu di halaman Outlet sebelum menyusun jadwal shift.
+        </p>
+      </div>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+      <div className="space-y-2">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Jadwal Shift
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -228,9 +232,9 @@ export function ScheduleClient({
           <DayChips weekStart={weekStart} onAdd={openAdd} />
         </div>
       ) : (
-        <div className="space-y-5">
+        <StaggerContainer className="space-y-5">
           {groups.map((group) => (
-            <section key={group.date} className="space-y-2">
+            <StaggerItem key={group.date} className="space-y-2">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-sm font-semibold text-foreground">
                   {group.dateLabel}
@@ -245,12 +249,12 @@ export function ScheduleClient({
                   Tambah shift
                 </Button>
               </div>
-              <ul className="space-y-2">
+              <StaggerContainer className="space-y-2">
                 {group.shifts.map((shift) => (
-                  <li
+                  <StaggerItem
                     key={shift.id}
                     className={cn(
-                      "rounded-lg border border-border bg-card p-4",
+                      "rounded-xl border border-border bg-card p-4",
                       shift.cancelled_at && "opacity-60",
                     )}
                   >
@@ -260,12 +264,12 @@ export function ScheduleClient({
                       onEdit={() => openEdit(shift)}
                       onCancel={() => openCancel(shift)}
                     />
-                  </li>
+                  </StaggerItem>
                 ))}
-              </ul>
-            </section>
+              </StaggerContainer>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       )}
 
       <Dialog

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, History } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "cn";
 
 const navItems = [
@@ -12,13 +13,14 @@ const navItems = [
 
 export function EmployeeNav() {
   const pathname = usePathname();
+  const reduce = useReducedMotion();
 
   return (
     <nav
       aria-label="Navigasi karyawan"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background"
+      className="fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
-      <div className="mx-auto flex max-w-md">
+      <div className="glass flex w-full max-w-md items-center gap-1 rounded-full p-1.5">
         {navItems.map((item) => {
           const active =
             pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -29,12 +31,27 @@ export function EmployeeNav() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium transition-colors",
-                active ? "text-espresso" : "text-muted-foreground hover:text-foreground",
+                "relative flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-sm font-medium transition-colors",
+                active
+                  ? "text-primary-foreground"
+                  : "text-foreground hover:bg-muted/60",
               )}
             >
-              <Icon aria-hidden="true" className="size-5" />
-              {item.label}
+              {active && !reduce && (
+                <motion.span
+                  layoutId="employee-nav-active"
+                  className="absolute inset-0 rounded-full bg-primary"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
+              {active && reduce && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-primary"
+                />
+              )}
+              <Icon aria-hidden="true" className="relative size-5" />
+              <span className="relative">{item.label}</span>
             </Link>
           );
         })}

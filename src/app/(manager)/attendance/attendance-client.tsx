@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { Download, History, Pencil } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Counter } from "@/components/motion/counter";
 import {
   Dialog,
   DialogContent,
@@ -160,8 +161,8 @@ export function AttendanceClient({
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+      <div className="space-y-2">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Absensi
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -237,8 +238,11 @@ export function AttendanceClient({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-foreground">
             <span className="text-muted-foreground">Total jam kerja periode ini: </span>
-            <span className="font-semibold text-espresso">
-              {formatDurationLabel(totalMinutes)}
+            <span className="font-heading font-bold text-espresso">
+              <Counter
+                value={totalMinutes}
+                format={(n) => formatDurationLabel(Math.round(n))}
+              />
             </span>
             <span className="ml-2 text-muted-foreground">
               ({rows.length} shift)
@@ -461,7 +465,7 @@ function StatusBadge({
     return <Badge variant="success">{label}</Badge>;
   }
   if (status === "absent" || status === "forgot_clockout") {
-    return <Badge variant="destructive">{label}</Badge>;
+    return <Badge variant="warning">{label}</Badge>;
   }
   return <Badge variant="neutral">{label}</Badge>;
 }

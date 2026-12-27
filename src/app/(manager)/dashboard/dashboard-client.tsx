@@ -4,6 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Badge } from "@/components/ui/badge";
+import { Counter } from "@/components/motion/counter";
+import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/stagger";
 import { formatTimeInTz } from "@/lib/time";
 import type { AttendanceStatus } from "@/lib/attendance-status";
 import { cn } from "cn";
@@ -79,8 +84,8 @@ export function DashboardClient({ outlets, selectedOutletId, groups }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <div className="space-y-2">
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Dashboard
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -142,11 +147,13 @@ export function DashboardClient({ outlets, selectedOutletId, groups }: Props) {
           </p>
         </div>
       ) : (
-        <div className="space-y-5">
+        <StaggerContainer className="space-y-5">
           {groups.map((group) => (
-            <OutletGroupCard key={group.outlet_id} group={group} />
+            <StaggerItem key={group.outlet_id}>
+              <OutletGroupCard group={group} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       )}
     </div>
   );
@@ -197,9 +204,11 @@ function OutletGroupCard({ group }: { group: DashboardOutletGroup }) {
 
 function BucketTile({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-md bg-muted/60 px-3 py-2">
+    <div className="rounded-xl bg-muted/60 px-3 py-2">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="text-xl font-semibold text-foreground">{value}</p>
+      <p className="font-heading text-xl font-bold text-foreground">
+        <Counter value={value} format={(n) => String(Math.round(n))} />
+      </p>
     </div>
   );
 }
@@ -220,7 +229,7 @@ function ShiftRow({
           </h3>
           <StatusBadge status={shift.status} label={shift.statusLabel} />
           {shift.isLate && (
-            <Badge variant="destructive">Telat {shift.lateMinutes} mnt</Badge>
+            <Badge variant="late">Telat {shift.lateMinutes} mnt</Badge>
           )}
           {shift.fromYesterday && (
             <Badge variant="neutral">Dari kemarin</Badge>
@@ -266,7 +275,7 @@ function StatusBadge({
     return <Badge variant="success">{label}</Badge>;
   }
   if (status === "absent" || status === "forgot_clockout") {
-    return <Badge variant="destructive">{label}</Badge>;
+    return <Badge variant="warning">{label}</Badge>;
   }
   return <Badge variant="neutral">{label}</Badge>;
 }

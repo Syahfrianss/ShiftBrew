@@ -29,6 +29,10 @@ import {
   toIsoInTz,
 } from "@/lib/time";
 import { AttendanceCard } from "./attendance-card";
+import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/stagger";
 
 export const instant = false;
 
@@ -61,8 +65,8 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+      <div className="space-y-2">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Beranda
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -89,9 +93,9 @@ export default async function HomePage() {
             </p>
           </div>
         ) : (
-          <ul className="space-y-3">
+          <StaggerContainer className="space-y-3">
             {todayShifts.map((shift) => (
-              <li key={shift.id}>
+              <StaggerItem key={shift.id}>
                 <AttendanceCard
                   shiftId={shift.id}
                   outletName={shift.outlet_name}
@@ -108,9 +112,9 @@ export default async function HomePage() {
                   clockInAt={shift.clockInAt}
                   clockOutAt={shift.clockOutAt}
                 />
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerContainer>
         )}
       </section>
 
@@ -131,22 +135,22 @@ export default async function HomePage() {
             </p>
           </div>
         ) : (
-          <div className="space-y-4">
+          <StaggerContainer className="space-y-4">
             {groups.map((group) => (
-              <div key={group.date} className="space-y-2">
+              <StaggerItem key={group.date} className="space-y-2">
                 <h3 className="text-sm font-medium text-foreground">
                   {group.dateLabel}
                 </h3>
-                <ul className="space-y-2">
+                <StaggerContainer className="space-y-2">
                   {group.shifts.map((shift) => (
-                    <li key={shift.id}>
+                    <StaggerItem key={shift.id}>
                       <ShiftCard shift={shift} timezone={timezone} />
-                    </li>
+                    </StaggerItem>
                   ))}
-                </ul>
-              </div>
+                </StaggerContainer>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         )}
       </section>
     </div>

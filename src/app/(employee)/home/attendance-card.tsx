@@ -134,7 +134,7 @@ export function AttendanceCard({
                 {formatTimeInTz(clockInAt, outletTimezone)}
               </dd>
               {isLate && (
-                <Badge variant="destructive" className="ml-1">
+                <Badge variant="late" className="ml-1">
                   Telat {lateMinutes} mnt
                 </Badge>
               )}
@@ -154,16 +154,27 @@ export function AttendanceCard({
       {successAction && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-lg bg-success/15 px-3 py-2 text-sm font-medium text-success"
+          className="flex items-center gap-2 rounded-xl bg-success/15 px-3 py-2 text-sm font-medium text-success"
         >
-          <motion.span
-            initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className="inline-flex"
-          >
-            <Check aria-hidden="true" className="size-4" />
-          </motion.span>
+          <span className="relative inline-flex">
+            {!reduceMotion && (
+              <motion.span
+                aria-hidden="true"
+                initial={{ scale: 0.6, opacity: 0.5 }}
+                animate={{ scale: 1.8, opacity: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="absolute inset-0 rounded-full bg-success"
+              />
+            )}
+            <motion.span
+              initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="relative inline-flex"
+            >
+              <Check aria-hidden="true" className="size-4" />
+            </motion.span>
+          </span>
           {successAction === "in"
             ? "Absen masuk tersimpan."
             : "Absen pulang tersimpan."}
@@ -181,7 +192,7 @@ export function AttendanceCard({
           {canClockIn && (
             <Button
               type="button"
-              className="w-full"
+              className="h-14 w-full text-base"
               onClick={handleClockIn}
               disabled={busy}
               aria-busy={busy}
@@ -193,7 +204,7 @@ export function AttendanceCard({
           {canClockOut && (
             <Button
               type="button"
-              className="w-full"
+              className="h-14 w-full text-base"
               onClick={() => setConfirmOpen(true)}
               disabled={busy}
               aria-busy={busy}
@@ -276,7 +287,7 @@ function StatusBadge({
     return <Badge variant="success">{statusLabel}</Badge>;
   }
   if (status === "absent" || status === "forgot_clockout") {
-    return <Badge variant="destructive">{statusLabel}</Badge>;
+    return <Badge variant="warning">{statusLabel}</Badge>;
   }
   return <Badge variant="neutral">{statusLabel}</Badge>;
 }

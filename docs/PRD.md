@@ -439,12 +439,25 @@ GPS bisa dipalsukan dengan aplikasi atau alat developer di browser, dan akurasin
 
 ## 10. Desain dan kebutuhan non-fungsional
 
-- Warna bertema kopi: cokelat espresso, krem, dan satu aksen hijau untuk status berhasil.
-- Halaman karyawan dirancang untuk ponsel dulu, dengan tombol besar dan navigasi bawah.
-- Animasi `motion` seperlunya: transisi halaman dan tanda centang saat absen berhasil. Hormati `prefers-reduced-motion`.
+- Palet kopi hangat: espresso, krem, hijau untuk sukses, terracotta untuk peringatan,
+  dan kuning tua untuk terlambat. Token warna didefinisikan di `globals.css` dengan
+  OKLCH untuk kedua mode.
+- Latar gradasi warna kopi tanpa foto, dibuat untuk mode terang dan gelap.
+- Panel kaca buram: blur 12px, tepi terang tipis, highlight di bagian dalam, sudut 20px.
+  Blur hanya dipakai di wadah utama dan navigasi (maks 2 permukaan kaca per layar),
+  bukan di tiap baris daftar, agar ringan di ponsel. Latar solid dipakai jika
+  pengguna memilih `prefers-reduced-transparency`.
+- Tombol berbentuk pil. Kartu ber-radius 20px, input `rounded-xl`, badge `rounded-md`.
+- Judul halaman besar dengan Manrope lewat `next/font`. Teks isi minimal 14px di ponsel.
+- Kontras teks minimal 4.5:1 di kedua mode. Status tidak dibedakan hanya lewat warna.
+- Manajer: sidebar kaca yang bisa dilipat, di ponsel menjadi drawer.
+- Karyawan: mobile-first, navigasi bawah melayang, tombol absen besar.
+- Komponen tetap berbasis shadcn/ui. Mode tema pakai `next-themes`, default ikut sistem.
+- Animasi `motion`: transisi halaman fade dan blur, panel muncul berurutan, angka
+  menghitung naik, indikator menu bergeser, dan perayaan saat absen berhasil.
+  Animasi tidak boleh menunda klik dan menghormati `prefers-reduced-motion`.
 - Setiap halaman punya keadaan loading, kosong, dan error.
 - Pesan error berbahasa Indonesia. Contoh: `OUT_OF_RADIUS` menjadi “Kamu masih di luar area outlet”.
-- Status tidak dibedakan hanya lewat warna.
 - Aplikasi bisa dipasang sebagai PWA lewat `app/manifest.ts`.
 
 ## 11. Tahapan dan kriteria selesai

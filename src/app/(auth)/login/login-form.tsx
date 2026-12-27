@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { login, type LoginState } from "@/app/actions/auth";
 
 const pendingMessage = "Sedang masuk...";
@@ -15,10 +16,13 @@ export function LoginForm() {
   );
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-cream px-6 py-12">
-      <div className="w-full max-w-sm">
+    <main className="flex min-h-dvh flex-col items-center justify-center px-6 py-12">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
+      <div className="glass w-full max-w-sm p-6 sm:p-8">
         <header className="mb-8 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-espresso">
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-espresso sm:text-4xl">
             ShiftBrew
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">

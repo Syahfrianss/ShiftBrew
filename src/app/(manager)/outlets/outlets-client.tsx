@@ -5,6 +5,10 @@ import { MapPin, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/stagger";
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -36,8 +40,8 @@ export function OutletsClient({ initialOutlets }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <div className="space-y-2">
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Outlet
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -71,11 +75,11 @@ export function OutletsClient({ initialOutlets }: Props) {
           </Button>
         </div>
       ) : (
-        <ul className="space-y-3">
+        <StaggerContainer className="space-y-3">
           {initialOutlets.map((outlet) => (
-            <li
+            <StaggerItem
               key={outlet.id}
-              className="rounded-lg border border-border bg-card p-4"
+              className="rounded-xl border border-border bg-card p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
@@ -112,9 +116,9 @@ export function OutletsClient({ initialOutlets }: Props) {
                 </Badge>
                 <Badge variant="neutral">{outlet.timezone}</Badge>
               </dl>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </StaggerContainer>
       )}
 
       <Dialog open={dialog !== null} onOpenChange={(open) => { if (!open) close(); }}>

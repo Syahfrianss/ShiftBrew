@@ -9,6 +9,8 @@ const badgeVariants = cva(
       variant: {
         neutral: "bg-muted text-foreground",
         success: "bg-success/15 text-success",
+        warning: "bg-warning/15 text-warning",
+        late: "bg-late/15 text-late",
         destructive: "bg-destructive/10 text-destructive",
       },
     },
