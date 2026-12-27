@@ -184,6 +184,31 @@ export function OutletForm({ defaultOutlet, onClose }: Props) {
       </div>
 
       <div className="space-y-2">
+        <Label htmlFor="outlet-accuracy">Batas akurasi GPS (meter)</Label>
+        <Input
+          id="outlet-accuracy"
+          name="accuracy_threshold_m"
+          type="number"
+          step="1"
+          min={1}
+          inputMode="numeric"
+          required
+          defaultValue={defaultOutlet?.accuracy_threshold_m ?? 150}
+          aria-invalid={Boolean(state?.errors?.accuracy_threshold_m)}
+          aria-describedby="outlet-accuracy-help"
+          disabled={pending}
+          className="h-9"
+        />
+        <p id="outlet-accuracy-help" className="text-xs text-muted-foreground">
+          Batas maksimal akurasi GPS yang diterima. Lebih besar berarti lebih
+          longan, tapi makin rawan dititip absen. Default 150 m sesuai standar.
+        </p>
+        {state?.errors?.accuracy_threshold_m && (
+          <FieldError>{state.errors.accuracy_threshold_m[0]}</FieldError>
+        )}
+      </div>
+
+      <div className="space-y-2">
         <Label htmlFor="outlet-timezone">Zona waktu</Label>
         <select
           id="outlet-timezone"

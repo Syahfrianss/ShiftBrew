@@ -23,6 +23,7 @@ export async function saveOutlet(
     radius_m: formData.get("radius_m"),
     timezone: formData.get("timezone"),
     late_tolerance_min: formData.get("late_tolerance_min"),
+    accuracy_threshold_m: formData.get("accuracy_threshold_m"),
   });
 
   if (!parsed.success) {
@@ -36,6 +37,7 @@ export async function saveOutlet(
         radius_m: flat.radius_m,
         timezone: flat.timezone,
         late_tolerance_min: flat.late_tolerance_min,
+        accuracy_threshold_m: flat.accuracy_threshold_m,
       },
     };
   }
@@ -49,6 +51,7 @@ export async function saveOutlet(
     radius_m: parsed.data.radius_m,
     timezone: parsed.data.timezone,
     late_tolerance_min: parsed.data.late_tolerance_min,
+    accuracy_threshold_m: parsed.data.accuracy_threshold_m,
   };
 
   if (parsed.data.id) {

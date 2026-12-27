@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { requireRole } from "@/lib/auth";
 import { LogoutButton } from "@/components/logout-button";
+import { EmployeeNav } from "@/components/employee-nav";
 
 export const instant = false;
 
@@ -18,7 +19,8 @@ export default async function EmployeeLayout({ children }: { children: ReactNode
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-md px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-md px-4 py-6 pb-24">{children}</main>
+      <EmployeeNav />
     </div>
   );
 }

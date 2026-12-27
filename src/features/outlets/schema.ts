@@ -39,6 +39,11 @@ export const outletFormSchema = z.object({
     .int("Toleransi harus bilangan bulat.")
     .min(0, "Toleransi minimal 0 menit.")
     .max(120, "Toleransi maksimal 120 menit."),
+  accuracy_threshold_m: z.coerce
+    .number({ message: "Batas akurasi wajib diisi." })
+    .int("Batas akurasi harus bilangan bulat.")
+    .min(1, "Batas akurasi minimal 1 meter.")
+    .max(50000, "Batas akurasi maksimal 50.000 meter."),
 });
 
 export type OutletFormValues = z.infer<typeof outletFormSchema>;
@@ -51,6 +56,7 @@ export type OutletFieldErrors = {
   radius_m?: string[];
   timezone?: string[];
   late_tolerance_min?: string[];
+  accuracy_threshold_m?: string[];
 };
 
 export type OutletFormState = {

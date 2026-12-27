@@ -107,6 +107,9 @@ export function OutletsClient({ initialOutlets }: Props) {
                 <Badge variant="neutral">
                   Toleransi {outlet.late_tolerance_min} mnt
                 </Badge>
+                <Badge variant="neutral">
+                  Akurasi maks. {outlet.accuracy_threshold_m} m
+                </Badge>
                 <Badge variant="neutral">{outlet.timezone}</Badge>
               </dl>
             </li>

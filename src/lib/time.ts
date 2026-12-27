@@ -1,4 +1,4 @@
-import { addDays, differenceInMinutes, format, parse } from "date-fns";
+import { addDays, addMonths, differenceInMinutes, endOfMonth, format, parse, startOfMonth } from "date-fns";
 import { id as idLocale } from "date-fns/locale/id";
 import { tz } from "@date-fns/tz";
 
@@ -163,4 +163,48 @@ export function formatDurationLabel(totalMinutes: number): string {
   if (hours === 0) return `${minutes} menit`;
   if (minutes === 0) return `${hours} jam`;
   return `${hours} jam ${minutes} menit`;
+}
+
+export function startOfMonthInTz(reference: string | Date, timezone: string): Date {
+  return startOfMonth(new Date(reference), { in: tzFor(timezone) });
+}
+
+export function endOfMonthInTz(reference: string | Date, timezone: string): Date {
+  return endOfMonth(new Date(reference), { in: tzFor(timezone) });
+}
+
+export function formatMonthLabel(reference: string | Date, timezone: string): string {
+  return format(new Date(reference), "MMMM yyyy", {
+    in: tzFor(timezone),
+    locale: idLocale,
+  });
+}
+
+export function toMonthKey(reference: string | Date, timezone: string): string {
+  return format(new Date(reference), "yyyy-MM", { in: tzFor(timezone) });
+}
+
+const MONTH_KEY_REGEX = /^\d{4}-\d{2}$/;
+
+export function isValidMonthKey(value: string): boolean {
+  if (!MONTH_KEY_REGEX.test(value)) return false;
+  const [, month] = value.split("-").map(Number);
+  return month >= 1 && month <= 12;
+}
+
+export function addMonthsToMonthKey(monthKey: string, amount: number): string {
+  const [year, month] = monthKey.split("-").map(Number);
+  const base = new Date(year, month - 1, 1);
+  const shifted = addMonths(base, amount);
+  return format(shifted, "yyyy-MM");
+}
+
+export function monthKeyToStartDate(monthKey: string, timezone: string): Date {
+  return parseInTz(`${monthKey}-01`, "yyyy-MM-dd", timezone);
+}
+
+export function monthRangeIso(monthKey: string, timezone: string): { start: string; end: string } {
+  const start = monthKeyToStartDate(monthKey, timezone);
+  const end = endOfMonthInTz(start, timezone);
+  return { start: toIsoInTz(start, timezone), end: toIsoInTz(end, timezone) };
 }

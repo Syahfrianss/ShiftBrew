@@ -5,6 +5,18 @@ import {
   type EmployeeShift,
 } from "@/features/shifts/queries";
 import {
+  getTodayShiftsWithAttendance,
+  type TodayShiftWithAttendance,
+} from "@/features/attendance/queries";
+import {
+  computeAttendanceStatus,
+  canClockInNow,
+  canClockOutNow,
+  attendanceStatusLabel,
+  type AttendanceRef,
+  type ShiftWindow,
+} from "@/lib/attendance-status";
+import {
   endOfWeekInTz,
   formatDateLabel,
   formatDurationLabel,
@@ -16,6 +28,7 @@ import {
   todayInTz,
   toIsoInTz,
 } from "@/lib/time";
+import { AttendanceCard } from "./attendance-card";
 
 export const instant = false;
 
@@ -31,10 +44,18 @@ export default async function HomePage() {
   const weekEnd = toIsoInTz(sunday, timezone);
   const weekLabel = formatWeekRange(now, timezone);
 
-  const shifts = await listEmployeeShiftsForWeek(user.id, weekStart, weekEnd);
-  const activeShifts = shifts.filter((s) => !s.cancelled_at);
-  const todayShifts = activeShifts.filter((s) => s.work_date === today);
-  const upcomingShifts = activeShifts.filter((s) => s.work_date !== today);
+  const [todayShiftsRaw, weekShifts] = await Promise.all([
+    getTodayShiftsWithAttendance(user.id, today),
+    listEmployeeShiftsForWeek(user.id, weekStart, weekEnd),
+  ]);
+
+  const todayShifts = todayShiftsRaw
+    .filter((s) => !s.cancelled_at)
+    .map((shift) => buildTodayShift(shift, now));
+
+  const upcomingShifts = weekShifts.filter(
+    (s) => !s.cancelled_at && s.work_date !== today,
+  );
 
   const groups = groupByDate(upcomingShifts, timezone);
 
@@ -68,10 +89,25 @@ export default async function HomePage() {
             </p>
           </div>
         ) : (
-          <ul className="space-y-2">
+          <ul className="space-y-3">
             {todayShifts.map((shift) => (
               <li key={shift.id}>
-                <ShiftCard shift={shift} timezone={timezone} />
+                <AttendanceCard
+                  shiftId={shift.id}
+                  outletName={shift.outlet_name}
+                  startsAt={shift.starts_at}
+                  endsAt={shift.ends_at}
+                  outletTimezone={shift.outlet_timezone}
+                  note={shift.note}
+                  status={shift.status}
+                  statusLabel={shift.statusLabel}
+                  isLate={shift.isLate}
+                  lateMinutes={shift.lateMinutes}
+                  canClockIn={shift.canClockIn}
+                  canClockOut={shift.canClockOut}
+                  clockInAt={shift.clockInAt}
+                  clockOutAt={shift.clockOutAt}
+                />
               </li>
             ))}
           </ul>
@@ -115,6 +151,61 @@ export default async function HomePage() {
       </section>
     </div>
   );
+}
+
+type TodayShiftView = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+  outlet_name: string;
+  outlet_timezone: string;
+  note: string | null;
+  status: ReturnType<typeof computeAttendanceStatus>["status"];
+  statusLabel: string;
+  isLate: boolean;
+  lateMinutes: number;
+  canClockIn: boolean;
+  canClockOut: boolean;
+  clockInAt: string | null;
+  clockOutAt: string | null;
+};
+
+function buildTodayShift(
+  shift: TodayShiftWithAttendance,
+  now: Date,
+): TodayShiftView {
+  const window: ShiftWindow = {
+    startsAt: new Date(shift.starts_at),
+    endsAt: new Date(shift.ends_at),
+  };
+  const attendance: AttendanceRef | null = shift.attendance
+    ? {
+        clockInAt: new Date(shift.attendance.clock_in_at),
+        clockOutAt: shift.attendance.clock_out_at
+          ? new Date(shift.attendance.clock_out_at)
+          : null,
+        lateMinutes: shift.attendance.late_minutes,
+      }
+    : null;
+
+  const result = computeAttendanceStatus(window, attendance, now);
+
+  return {
+    id: shift.id,
+    starts_at: shift.starts_at,
+    ends_at: shift.ends_at,
+    outlet_name: shift.outlet_name,
+    outlet_timezone: shift.outlet_timezone,
+    note: shift.note,
+    status: result.status,
+    statusLabel: attendanceStatusLabel(result.status),
+    isLate: result.isLate,
+    lateMinutes: result.lateMinutes,
+    canClockIn: canClockInNow(window, attendance, now),
+    canClockOut: canClockOutNow(window, attendance, now),
+    clockInAt: shift.attendance?.clock_in_at ?? null,
+    clockOutAt: shift.attendance?.clock_out_at ?? null,
+  };
 }
 
 type ShiftGroup = {

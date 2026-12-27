@@ -14,6 +14,7 @@ export type Database = {
           radius_m: number;
           timezone: string;
           late_tolerance_min: number;
+          accuracy_threshold_m: number;
           created_at: string;
         };
         Insert: {
@@ -25,6 +26,7 @@ export type Database = {
           radius_m?: number;
           timezone?: string;
           late_tolerance_min?: number;
+          accuracy_threshold_m?: number;
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["outlets"]["Insert"]>;
