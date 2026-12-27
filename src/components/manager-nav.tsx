@@ -8,6 +8,7 @@ const navItems = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/outlets", label: "Outlet" },
   { href: "/employees", label: "Karyawan" },
+  { href: "/schedule", label: "Jadwal" },
 ];
 
 export function ManagerNav() {

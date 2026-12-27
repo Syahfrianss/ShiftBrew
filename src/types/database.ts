@@ -54,6 +54,70 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["profiles"]["Insert"]>;
         Relationships: [];
       };
+      shifts: {
+        Row: {
+          id: string;
+          employee_id: string;
+          outlet_id: string;
+          work_date: string;
+          starts_at: string;
+          ends_at: string;
+          note: string | null;
+          cancelled_at: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          employee_id: string;
+          outlet_id: string;
+          work_date?: string;
+          starts_at: string;
+          ends_at: string;
+          note?: string | null;
+          cancelled_at?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["shifts"]["Insert"]>;
+        Relationships: [
+          { foreignKeyName: "shifts_employee_id_fkey"; columns: ["employee_id"]; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "shifts_outlet_id_fkey"; columns: ["outlet_id"]; referencedRelation: "outlets"; referencedColumns: ["id"] },
+        ];
+      };
+      attendances: {
+        Row: {
+          id: string;
+          shift_id: string;
+          employee_id: string;
+          clock_in_at: string;
+          clock_out_at: string | null;
+          late_minutes: number;
+          in_distance_m: number | null;
+          in_accuracy_m: number | null;
+          out_distance_m: number | null;
+          out_accuracy_m: number | null;
+          is_manual: boolean;
+        };
+        Insert: {
+          id?: string;
+          shift_id: string;
+          employee_id: string;
+          clock_in_at: string;
+          clock_out_at?: string | null;
+          late_minutes?: number;
+          in_distance_m?: number | null;
+          in_accuracy_m?: number | null;
+          out_distance_m?: number | null;
+          out_accuracy_m?: number | null;
+          is_manual?: boolean;
+        };
+        Update: Partial<Database["public"]["Tables"]["attendances"]["Insert"]>;
+        Relationships: [
+          { foreignKeyName: "attendances_shift_id_fkey"; columns: ["shift_id"]; referencedRelation: "shifts"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendances_employee_id_fkey"; columns: ["employee_id"]; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
