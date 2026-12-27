@@ -120,6 +120,31 @@ export type Database = {
           { foreignKeyName: "attendances_employee_id_fkey"; columns: ["employee_id"]; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ];
       };
+      attendance_corrections: {
+        Row: {
+          id: string;
+          attendance_id: string;
+          changed_by: string;
+          old_data: Record<string, unknown> | null;
+          new_data: Record<string, unknown>;
+          reason: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          attendance_id: string;
+          changed_by: string;
+          old_data?: Record<string, unknown> | null;
+          new_data: Record<string, unknown>;
+          reason: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["attendance_corrections"]["Insert"]>;
+        Relationships: [
+          { foreignKeyName: "attendance_corrections_attendance_id_fkey"; columns: ["attendance_id"]; referencedRelation: "attendances"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_corrections_changed_by_fkey"; columns: ["changed_by"]; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;

@@ -96,3 +96,57 @@ export function canClockOutNow(
     shift.endsAt.getTime() + CLOCK_OUT_GRACE_HOURS * MS_PER_HOUR;
   return now.getTime() <= closeAt;
 }
+
+export type DashboardShiftInput = {
+  workDate: string;
+  shift: ShiftWindow;
+  attendance: AttendanceRef | null;
+};
+
+export function belongsToDashboardToday(
+  input: DashboardShiftInput,
+  now: Date,
+  todayDate: string,
+  yesterdayDate: string,
+): boolean {
+  const { workDate, shift, attendance } = input;
+  if (workDate === todayDate) {
+    return shift.startsAt.getTime() <= now.getTime();
+  }
+  if (workDate === yesterdayDate) {
+    if (!attendance) return false;
+    if (attendance.clockOutAt !== null) return false;
+    return true;
+  }
+  return false;
+}
+
+export type DashboardBuckets = {
+  pending: number;
+  working: number;
+  late: number;
+  done: number;
+  absent: number;
+};
+
+export function emptyDashboardBuckets(): DashboardBuckets {
+  return { pending: 0, working: 0, late: 0, done: 0, absent: 0 };
+}
+
+export function accumulateDashboardBucket(
+  buckets: DashboardBuckets,
+  result: AttendanceResult,
+): void {
+  if (result.status === "pending") {
+    buckets.pending += 1;
+  } else if (result.status === "working" || result.status === "forgot_clockout") {
+    buckets.working += 1;
+  } else if (result.status === "done") {
+    buckets.done += 1;
+  } else if (result.status === "absent") {
+    buckets.absent += 1;
+  }
+  if (result.isLate) {
+    buckets.late += 1;
+  }
+}

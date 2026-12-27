@@ -100,6 +100,16 @@ export function formatLongDateInTz(
   });
 }
 
+export function formatDateTimeInTz(
+  instant: string | Date,
+  timezone: string,
+): string {
+  return format(new Date(instant), "dd MMM yyyy, HH.mm", {
+    in: tzFor(timezone),
+    locale: idLocale,
+  });
+}
+
 export function toIsoInTz(instant: string | Date, timezone: string): string {
   const parsed = new Date(instant);
   const rebuilt = parseInTz(
@@ -154,6 +164,13 @@ export function formatWeekRange(
 
 export function todayInTz(timezone: string, reference: Date = new Date()): string {
   return format(reference, "yyyy-MM-dd", { in: tzFor(timezone) });
+}
+
+export function yesterdayInTz(timezone: string, reference: Date = new Date()): string {
+  const today = todayInTz(timezone, reference);
+  const parsed = parseInTz(today, "yyyy-MM-dd", timezone);
+  const yesterday = addDays(parsed, -1);
+  return format(yesterday, "yyyy-MM-dd", { in: tzFor(timezone) });
 }
 
 export function formatDurationLabel(totalMinutes: number): string {

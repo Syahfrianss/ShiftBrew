@@ -9,6 +9,7 @@ const navItems = [
   { href: "/outlets", label: "Outlet" },
   { href: "/employees", label: "Karyawan" },
   { href: "/schedule", label: "Jadwal" },
+  { href: "/attendance", label: "Absensi" },
 ];
 
 export function ManagerNav() {
