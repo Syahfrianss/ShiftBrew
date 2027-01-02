@@ -33,6 +33,7 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/stagger";
+import { listWeekShiftsForDisplay } from "@/lib/employee-week";
 
 export const instant = false;
 
@@ -57,9 +58,7 @@ export default async function HomePage() {
     .filter((s) => !s.cancelled_at)
     .map((shift) => buildTodayShift(shift, now));
 
-  const upcomingShifts = weekShifts.filter(
-    (s) => !s.cancelled_at && s.work_date !== today,
-  );
+  const upcomingShifts = listWeekShiftsForDisplay(weekShifts);
 
   const groups = groupByDate(upcomingShifts, timezone);
 

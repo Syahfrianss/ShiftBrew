@@ -183,7 +183,7 @@ function OutletGroupCard({ group }: { group: DashboardOutletGroup }) {
           {group.outlet_name}
         </h2>
         <span className="text-xs text-muted-foreground">
-          {group.shifts.length} shift aktif
+          {group.shifts.length} shift hari ini
         </span>
       </div>
 
