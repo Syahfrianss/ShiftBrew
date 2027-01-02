@@ -207,7 +207,7 @@ function BucketTile({ label, value }: { label: string; value: number }) {
     <div className="rounded-xl bg-muted/60 px-3 py-2">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="font-heading text-xl font-bold text-foreground">
-        <Counter value={value} format={(n) => String(Math.round(n))} />
+        <Counter value={value} format="number" />
       </p>
     </div>
   );

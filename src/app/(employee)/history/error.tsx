@@ -23,7 +23,7 @@ export default function HistoryError({
           Gagal memuat riwayat kamu.
         </p>
         <p className="text-sm text-muted-foreground">
-          Periksa koneksi internet kamu lalu coba lagi.
+          Terjadi kesalahan saat memuat data. Silakan coba lagi.
         </p>
         <Button type="button" variant="outline" size="sm" onClick={reset}>
           Coba lagi

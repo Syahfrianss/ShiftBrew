@@ -98,10 +98,7 @@ export default async function HistoryPage({
           </h2>
         </div>
         <p className="mt-1 font-heading text-2xl font-bold text-espresso sm:text-3xl">
-          <Counter
-            value={totalMinutes}
-            format={(n) => formatDurationLabel(Math.round(n))}
-          />
+          <Counter value={totalMinutes} format="duration" />
         </p>
       </section>
 

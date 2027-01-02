@@ -239,10 +239,7 @@ export function AttendanceClient({
           <p className="text-sm text-foreground">
             <span className="text-muted-foreground">Total jam kerja periode ini: </span>
             <span className="font-heading font-bold text-espresso">
-              <Counter
-                value={totalMinutes}
-                format={(n) => formatDurationLabel(Math.round(n))}
-              />
+              <Counter value={totalMinutes} format="duration" />
             </span>
             <span className="ml-2 text-muted-foreground">
               ({rows.length} shift)
