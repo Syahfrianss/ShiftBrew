@@ -4,6 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Counter } from "@/components/motion/counter";
 import {
   StaggerContainer,
@@ -22,9 +29,6 @@ type Props = {
 };
 
 type Connection = "live" | "connecting";
-
-const selectClass =
-  "h-9 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50";
 
 const REFRESH_DEBOUNCE_MS = 800;
 const DRIFT_INTERVAL_MS = 5 * 60 * 1000;
@@ -81,6 +85,11 @@ export function DashboardClient({ outlets, selectedOutletId, groups }: Props) {
     router.push(qs ? `${pathname}?${qs}` : pathname);
   }
 
+  const outletItems: Record<string, string> = {
+    "": "Semua outlet",
+    ...Object.fromEntries(outlets.map((o) => [o.id, o.name])),
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -108,24 +117,31 @@ export function DashboardClient({ outlets, selectedOutletId, groups }: Props) {
       </div>
 
       {outlets.length > 0 && (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <label htmlFor="dashboard-outlet" className="text-sm font-medium text-foreground">
             Outlet
           </label>
-          <select
-            id="dashboard-outlet"
-            name="outlet"
+          <Select
             value={selectedOutletId}
-            onChange={(e) => changeOutlet(e.target.value)}
-            className={cn(selectClass, "max-w-xs")}
+            onValueChange={(value) => changeOutlet(value ?? "")}
+            items={outletItems}
           >
-            <option value="">Semua outlet</option>
-            {outlets.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.name}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id="dashboard-outlet"
+              className="w-full max-w-xs data-[size=default]:h-9"
+              aria-label="Outlet"
+            >
+              <SelectValue placeholder="Semua outlet" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">Semua outlet</SelectItem>
+              {outlets.map((o) => (
+                <SelectItem key={o.id} value={o.id}>
+                  {o.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       )}
 
@@ -161,7 +177,7 @@ export function DashboardClient({ outlets, selectedOutletId, groups }: Props) {
 
 function OutletGroupCard({ group }: { group: DashboardOutletGroup }) {
   return (
-    <section className="rounded-lg border border-border bg-card p-4">
+    <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-base font-semibold text-foreground">
           {group.outlet_name}
@@ -191,7 +207,7 @@ function OutletGroupCard({ group }: { group: DashboardOutletGroup }) {
           {group.shifts.map((shift) => (
             <li
               key={shift.shift_id}
-              className="rounded-md border border-border bg-background p-3"
+              className="rounded-lg border border-border bg-background p-3"
             >
               <ShiftRow shift={shift} timezone={group.outlet_timezone} />
             </li>
@@ -204,7 +220,7 @@ function OutletGroupCard({ group }: { group: DashboardOutletGroup }) {
 
 function BucketTile({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl bg-muted/60 px-3 py-2">
+    <div className="rounded-xl bg-muted px-3 py-2">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="font-heading text-xl font-bold text-foreground">
         <Counter value={value} format="number" />
@@ -272,10 +288,25 @@ function StatusBadge({
   label: string;
 }) {
   if (status === "done" || status === "working") {
-    return <Badge variant="success">{label}</Badge>;
+    return (
+      <Badge variant="success">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
+        {label}
+      </Badge>
+    );
   }
   if (status === "absent" || status === "forgot_clockout") {
-    return <Badge variant="warning">{label}</Badge>;
+    return (
+      <Badge variant="warning">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-warning" />
+        {label}
+      </Badge>
+    );
   }
-  return <Badge variant="neutral">{label}</Badge>;
+  return (
+    <Badge variant="neutral">
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-muted-foreground" />
+      {label}
+    </Badge>
+  );
 }

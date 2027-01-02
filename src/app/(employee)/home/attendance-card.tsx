@@ -154,7 +154,7 @@ export function AttendanceCard({
       {successAction && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-xl bg-success/15 px-3 py-2 text-sm font-medium text-success"
+          className="flex items-center gap-2 rounded-xl bg-success/15 px-3 py-2 text-sm font-medium text-foreground"
         >
           <span className="relative inline-flex">
             {!reduceMotion && (

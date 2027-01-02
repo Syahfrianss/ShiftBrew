@@ -37,6 +37,11 @@ type Props = {
 export function ManagerShell({ fullName, children }: Props) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const isDashboard =
+    pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+  const isEmployees =
+    pathname === "/employees" || pathname.startsWith("/employees/");
 
   return (
     <div className="flex min-h-dvh">
@@ -70,9 +75,18 @@ export function ManagerShell({ fullName, children }: Props) {
         </header>
 
         <main className="flex-1 px-4 py-6 pb-10 lg:px-8 lg:py-8">
-          <div className="glass mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
-            {children}
-          </div>
+          {isDashboard ? (
+            <div className="mx-auto w-full max-w-5xl">{children}</div>
+          ) : (
+            <div
+              className={cn(
+                "glass mx-auto w-full p-4 sm:p-6 lg:p-8",
+                isEmployees ? "max-w-6xl" : "max-w-5xl",
+              )}
+            >
+              {children}
+            </div>
+          )}
         </main>
       </div>
 
